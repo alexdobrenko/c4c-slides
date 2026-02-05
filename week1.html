@@ -4,209 +4,236 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Week 1: Getting Set Up - Code for Creatives</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --coral: #FF5F45;
+            --cream: #FAF8F5;
+            --yellow: #FFE566;
+            --mint: #B8E6D4;
+            --lavender: #E8E0F0;
+            --dark: #1a1a1a;
         }
 
         body {
-            background: #0a0a0a;
-            color: #ffffff;
             font-family: 'Space Grotesk', sans-serif;
+            background: var(--cream);
+            color: var(--dark);
             line-height: 1.6;
-            padding: 2rem 1rem;
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 860px;
             margin: 0 auto;
+            padding: 0 24px;
         }
 
         header {
+            padding: 80px 0 60px;
             text-align: center;
-            margin-bottom: 4rem;
-            padding-bottom: 2rem;
-            border-bottom: 2px solid #ff6b35;
         }
 
-        h1 {
-            font-size: clamp(2rem, 5vw, 4rem);
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-            color: #ff6b35;
-        }
-
-        .subtitle {
-            font-family: 'Space Mono', monospace;
-            font-size: clamp(1rem, 2vw, 1.25rem);
-            color: #999;
+        .date-badge {
+            display: inline-block;
+            background: var(--dark);
+            color: var(--cream);
+            padding: 8px 20px;
+            border-radius: 100px;
+            font-size: 14px;
+            font-weight: 500;
             letter-spacing: 0.05em;
+            margin-bottom: 24px;
+        }
+
+        header h1 {
+            font-size: clamp(36px, 6vw, 56px);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin-bottom: 16px;
+        }
+
+        header h1 span {
+            background: var(--yellow);
+            padding: 0 8px;
+            border-radius: 4px;
+        }
+
+        header p.subtitle {
+            font-size: 20px;
+            color: #666;
+            font-weight: 400;
         }
 
         section {
-            margin-bottom: 4rem;
+            margin-bottom: 48px;
+        }
+
+        .section-label {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--coral);
+            margin-bottom: 12px;
         }
 
         h2 {
-            font-size: clamp(1.5rem, 3vw, 2.5rem);
-            font-weight: 600;
-            margin-bottom: 2rem;
-            color: #ff6b35;
-            font-family: 'Space Grotesk', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 20px;
         }
 
         .video-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-bottom: 3rem;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
         }
 
         .video-card {
-            background: #1a1a1a;
-            border-radius: 12px;
+            background: #fff;
+            border-radius: 16px;
             overflow: hidden;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
         }
 
-        .video-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 8px 24px rgba(255, 107, 53, 0.2);
-        }
-
-        .video-wrapper {
+        .video-wrap {
             position: relative;
             padding-bottom: 56.25%;
             height: 0;
             overflow: hidden;
         }
 
-        .video-wrapper iframe {
+        .video-wrap iframe {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            border: none;
+            border: 0;
         }
 
-        .video-title {
-            padding: 1.5rem;
-            font-family: 'Space Mono', monospace;
-            font-size: 1rem;
-            color: #ff6b35;
+        .video-label {
+            padding: 16px 20px;
+            font-weight: 600;
+            font-size: 15px;
+            color: #666;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+        }
+
+        .card.highlight {
+            background: var(--yellow);
+        }
+
+        .card.mint {
+            background: var(--mint);
+        }
+
+        .card.dark {
+            background: var(--dark);
+            color: var(--cream);
+        }
+
+        .card h3 {
+            font-size: 20px;
             font-weight: 700;
+            margin-bottom: 12px;
         }
 
-        .takeaways {
-            background: #1a1a1a;
-            border-left: 4px solid #ff6b35;
-            padding: 2rem;
-            border-radius: 8px;
-            margin-bottom: 2rem;
+        .card ul {
+            padding-left: 20px;
         }
 
-        .takeaways ul {
-            list-style: none;
-            padding-left: 0;
+        .card li {
+            margin-bottom: 12px;
+            line-height: 1.6;
         }
 
-        .takeaways li {
-            padding: 1rem 0;
-            padding-left: 2rem;
-            position: relative;
-            font-size: 1.1rem;
-            border-bottom: 1px solid #2a2a2a;
+        .card p {
+            margin-bottom: 12px;
+            line-height: 1.7;
         }
 
-        .takeaways li:last-child {
-            border-bottom: none;
+        .card p:last-child {
+            margin-bottom: 0;
         }
 
-        .takeaways li::before {
-            content: "→";
-            position: absolute;
-            left: 0;
-            color: #ff6b35;
-            font-weight: 700;
-            font-size: 1.2rem;
+        .concept {
+            border-left: 4px solid var(--coral);
+            padding-left: 20px;
+            margin: 20px 0;
+            font-size: 17px;
         }
 
-        .metaphor {
-            background: linear-gradient(135deg, #1a1a1a 0%, #2a1a1a 100%);
-            padding: 2rem;
-            border-radius: 12px;
-            margin-bottom: 2rem;
-            border: 1px solid #ff6b35;
-        }
-
-        .metaphor h3 {
-            color: #ff6b35;
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            font-family: 'Space Mono', monospace;
-        }
-
-        .metaphor p {
-            font-size: 1.1rem;
-            line-height: 1.8;
-            color: #ccc;
-        }
-
-        .metaphor code {
-            background: #0a0a0a;
-            padding: 0.2rem 0.6rem;
+        code {
+            background: rgba(0,0,0,0.06);
+            padding: 2px 8px;
             border-radius: 4px;
-            font-family: 'Space Mono', monospace;
-            color: #ff6b35;
-            font-size: 0.95rem;
+            font-family: 'SF Mono', Monaco, monospace;
+            font-size: 0.9em;
+        }
+
+        .card.dark code {
+            background: rgba(255,255,255,0.15);
         }
 
         .nav-buttons {
             display: flex;
-            gap: 1rem;
+            gap: 12px;
             justify-content: center;
-            margin-top: 4rem;
-            padding-top: 3rem;
-            border-top: 2px solid #2a2a2a;
+            padding: 48px 0;
+            flex-wrap: wrap;
         }
 
         .btn {
             display: inline-block;
-            padding: 1rem 2rem;
-            background: #ff6b35;
-            color: #0a0a0a;
+            padding: 12px 24px;
+            border-radius: 100px;
+            border: 2px solid var(--dark);
+            background: var(--dark);
+            color: var(--cream);
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 500;
             text-decoration: none;
-            border-radius: 8px;
-            font-weight: 700;
-            font-family: 'Space Mono', monospace;
-            transition: all 0.3s ease;
-            border: 2px solid #ff6b35;
+            cursor: pointer;
+            transition: all 0.2s;
         }
 
         .btn:hover {
             background: transparent;
-            color: #ff6b35;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+            color: var(--dark);
         }
 
         .btn-secondary {
             background: transparent;
-            color: #ff6b35;
+            color: var(--dark);
         }
 
         .btn-secondary:hover {
-            background: #ff6b35;
-            color: #0a0a0a;
+            background: var(--dark);
+            color: var(--cream);
         }
 
-        @media (max-width: 768px) {
+        footer {
+            text-align: center;
+            padding: 48px 0;
+            color: #999;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
             .video-grid {
                 grid-template-columns: 1fr;
             }
@@ -220,89 +247,84 @@
                 text-align: center;
             }
         }
-
-        .pattern-box {
-            background: #0a0a0a;
-            border: 2px dashed #ff6b35;
-            padding: 2rem;
-            border-radius: 8px;
-            margin-top: 2rem;
-            text-align: center;
-        }
-
-        .pattern-box p {
-            font-family: 'Space Mono', monospace;
-            font-size: 1.2rem;
-            color: #ff6b35;
-            font-weight: 700;
-            line-height: 1.8;
-        }
     </style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>Week 1: Getting Set Up</h1>
-            <p class="subtitle">Code for Creatives • Cohort One</p>
-        </header>
 
-        <section>
-            <h2>Session Recordings</h2>
-            <div class="video-grid">
-                <div class="video-card">
-                    <div class="video-wrapper">
-                        <iframe src="https://www.youtube.com/embed/8JUI1br_iaY" allowfullscreen></iframe>
-                    </div>
-                    <div class="video-title">Wednesday Session</div>
-                </div>
-                <div class="video-card">
-                    <div class="video-wrapper">
-                        <iframe src="https://www.youtube.com/embed/HpkBDAnEjQw" allowfullscreen></iframe>
-                    </div>
-                    <div class="video-title">Thursday Session</div>
-                </div>
+<div class="container">
+
+<header>
+    <div class="date-badge">WEEK 1 — JAN 28 & 29, 2026</div>
+    <h1>Getting <span>Set Up</span></h1>
+    <p class="subtitle">Code for Creatives • Cohort One</p>
+</header>
+
+<section>
+    <div class="section-label">Session Recordings</div>
+    <h2>Watch the Sessions</h2>
+    <div class="video-grid">
+        <div class="video-card">
+            <div class="video-wrap">
+                <iframe src="https://www.youtube.com/embed/8JUI1br_iaY" title="Wednesday Session" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
-        </section>
-
-        <section>
-            <h2>The Big Idea</h2>
-            <div class="metaphor">
-                <h3>Everything is Just Files</h3>
-                <p>
-                    Claude Code works with <strong>markdown files on your computer</strong>. You own them. You're not locked into any platform. When you build a skill, you're just creating a text file with instructions.
-                </p>
-                <p style="margin-top: 1rem;">
-                    The magic is that you <strong>talk to it in plain English</strong>, and it does the coding. You describe what you want, and Claude figures out how to make it happen.
-                </p>
+            <div class="video-label">Wednesday Session</div>
+        </div>
+        <div class="video-card">
+            <div class="video-wrap">
+                <iframe src="https://www.youtube.com/embed/HpkBDAnEjQw" title="Thursday Session" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
-        </section>
-
-        <section>
-            <h2>Key Takeaways</h2>
-            <div class="takeaways">
-                <ul>
-                    <li><strong>Skills are instruction files.</strong> A skill is just a markdown file that tells Claude what to do when you run a slash command like <code>/chief-of-staff</code>.</li>
-                    <li><strong>The learning loop is everything.</strong> You're constantly teaching Claude as you go by updating its instruction files. It gets better over time.</li>
-                    <li><strong>Chief of Staff is the killer app.</strong> A skill that checks your inbox, calendar, client files, and gives you a daily briefing. Alex demoed his setup.</li>
-                    <li><strong>Terminal is the interface.</strong> You type <code>claude</code> in your terminal and you're in. It has access to all your files.</li>
-                    <li><strong>"Just ask Claude" is the answer.</strong> When in doubt, when stuck, when confused, just ask. This is the most important lesson.</li>
-                    <li><strong>Fear is the enemy.</strong> The "ego death" of realizing Claude can do things you used to do is real. Push through it.</li>
-                    <li><strong>Notice your annoyances.</strong> As you go through your day, pay attention to recurring bullshit. Those are your future skills.</li>
-                </ul>
-            </div>
-
-            <div class="pattern-box">
-                <p>
-                    When in doubt → <br>
-                    Just ask Claude
-                </p>
-            </div>
-        </section>
-
-        <nav class="nav-buttons">
-            <a href="https://c4c-cohort-one.netlify.app/" class="btn">View Week 1 Site</a>
-            <a href="/" class="btn btn-secondary">Back to Course</a>
-        </nav>
+            <div class="video-label">Thursday Session</div>
+        </div>
     </div>
+</section>
+
+<section>
+    <div class="section-label">The Big Idea</div>
+    <h2>Everything is Just Files</h2>
+
+    <div class="card highlight">
+        <h3>The Core Concept</h3>
+        <p>Claude Code works with <strong>markdown files on your computer</strong>. You own them. You're not locked into any platform. When you build a skill, you're just creating a text file with instructions.</p>
+        <p>The magic is that you <strong>talk to it in plain English</strong>, and it does the coding. You describe what you want, and Claude figures out how to make it happen.</p>
+    </div>
+</section>
+
+<section>
+    <div class="section-label">What We Covered</div>
+    <h2>Key Takeaways</h2>
+
+    <div class="card dark">
+        <h3>Key Concepts Introduced</h3>
+        <ul>
+            <li><strong>Skills</strong> — Instruction files (markdown) that tell Claude what to do when you run a slash command like <code>/chief-of-staff</code></li>
+            <li><strong>The learning loop</strong> — Constantly teaching Claude as you go by updating its instruction files</li>
+            <li><strong>Chief of Staff pattern</strong> — A skill that checks your inbox, calendar, client files, and gives you a daily briefing</li>
+            <li><strong>Everything is just files</strong> — Markdown files on your computer. You own them. Not locked into any platform.</li>
+            <li><strong>"Just ask Claude"</strong> — The single most important lesson. When in doubt, just ask.</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h3>What Alex Demoed</h3>
+        <p>Alex showed off several things he's built with Claude Code: an invoicing tool, a blog publishing system that pushes markdown files directly to his website, his Chief of Staff daily briefing, interactive web apps for clients, and the 90s forum he's building for the cohort.</p>
+    </div>
+
+    <div class="card mint">
+        <h3>Homework</h3>
+        <p><strong>Pay attention to recurring annoyances.</strong> As you go through your day, notice the things where you think "man, it'd be sick if I didn't have to do this bullshit." Write those down — they're your future skills.</p>
+    </div>
+</section>
+
+<nav class="nav-buttons">
+    <a href="https://c4c-cohort-one.netlify.app/" class="btn" target="_blank">Original Week 1 Site</a>
+    <a href="/" class="btn btn-secondary">Back to Course</a>
+</nav>
+
+</div>
+
+<footer>
+    Code for Creatives &copy; 2026
+</footer>
+
 </body>
 </html>
