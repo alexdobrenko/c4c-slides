@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session 2: Rooms & Runners</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: #0a0a0a;
+    color: #f0f0f0;
+    overflow: hidden;
+    height: 100vh;
+  }
+
+  .slide-container { width: 100vw; height: 100vh; position: relative; }
+
+  .slide {
+    display: none;
+    width: 100%;
+    height: 100%;
+    padding: 60px 80px;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .slide.active { display: flex; }
+  .slide.dark { background: #0a0a0a; color: #f0f0f0; }
+  .slide.cream { background: #f5f0e8; color: #1a1a1a; }
+  .slide.accent { background: #1a1a2e; color: #f0f0f0; }
+  .slide.green { background: #0d1f0d; color: #c8e6c8; }
+  .slide.purple { background: #1a0d2e; color: #d4c8f0; }
+
+  h1 {
+    font-family: 'Space Mono', monospace;
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    letter-spacing: -2px;
+  }
+
+  h2 {
+    font-family: 'Space Mono', monospace;
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    letter-spacing: -1px;
+  }
+
+  h3 {
+    font-family: 'Space Mono', monospace;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  p, li { font-size: 28px; line-height: 1.6; max-width: 900px; }
+
+  ul { list-style: none; padding: 0; }
+
+  ul li {
+    padding: 8px 0;
+    padding-left: 28px;
+    position: relative;
+  }
+
+  ul li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 18px;
+    width: 12px;
+    height: 12px;
+    background: #ff6b35;
+    border-radius: 2px;
+  }
+
+  .cream ul li::before { background: #1a1a1a; }
+  .purple ul li::before { background: #a855f7; }
+
+  .subtitle {
+    font-size: 24px;
+    opacity: 0.6;
+    margin-top: 12px;
+    font-family: 'Space Mono', monospace;
+  }
+
+  .big-number {
+    font-family: 'Space Mono', monospace;
+    font-size: 180px;
+    font-weight: 700;
+    opacity: 0.15;
+    position: absolute;
+    right: 80px;
+    top: 40px;
+    line-height: 1;
+  }
+
+  .code-block {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px;
+    padding: 24px 32px;
+    font-family: 'Space Mono', monospace;
+    font-size: 22px;
+    margin: 20px 0;
+    white-space: pre-wrap;
+    max-width: 800px;
+  }
+
+  .cream .code-block {
+    background: rgba(0,0,0,0.06);
+    border-color: rgba(0,0,0,0.15);
+  }
+
+  .highlight { color: #ff6b35; }
+  .cream .highlight { color: #c44d18; }
+  .green .highlight { color: #4caf50; }
+  .purple .highlight { color: #a855f7; }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .three-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  .vs-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 18px;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    opacity: 0.5;
+    margin-bottom: 12px;
+  }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 6px;
+    opacity: 0.4;
+    margin-bottom: 20px;
+  }
+
+  /* Teaching loop visual */
+  .loop-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 20px 0;
+  }
+
+  .loop-step {
+    font-family: 'Space Mono', monospace;
+    font-size: 22px;
+    padding: 12px 24px;
+    background: rgba(255,255,255,0.05);
+    border-left: 3px solid #ff6b35;
+    margin-left: 20px;
+  }
+
+  .loop-arrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 24px;
+    color: #ff6b35;
+    text-align: center;
+    padding: 4px 0;
+    margin-left: 20px;
+    width: 40px;
+  }
+
+  /* Skill grid */
+  .skill-tag {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 18px;
+    padding: 8px 16px;
+    margin: 4px;
+    border-radius: 6px;
+    background: rgba(255,107,53,0.15);
+    border: 1px solid rgba(255,107,53,0.3);
+    color: #ff6b35;
+  }
+
+  .cream .skill-tag {
+    background: rgba(0,0,0,0.06);
+    border-color: rgba(0,0,0,0.15);
+    color: #1a1a1a;
+  }
+
+  .skill-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 20px 0;
+    max-width: 900px;
+  }
+
+  /* Live demo slide */
+  .live-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 6px;
+    color: #ff6b35;
+    margin-bottom: 16px;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  /* DNA diagram */
+  .dna-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .dna-icon {
+    font-family: 'Space Mono', monospace;
+    font-size: 18px;
+    width: 140px;
+    flex-shrink: 0;
+    color: #ff6b35;
+  }
+
+  .dna-desc {
+    font-size: 22px;
+    opacity: 0.8;
+  }
+
+  .cream .dna-item { border-color: rgba(0,0,0,0.1); }
+  .cream .dna-icon { color: #c44d18; }
+
+  /* Bar chart for caveat slide */
+  .bar-chart { margin: 20px 0; }
+
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 12px 0;
+  }
+
+  .bar-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 16px;
+    width: 100px;
+    text-align: right;
+    opacity: 0.5;
+    flex-shrink: 0;
+  }
+
+  .bar {
+    height: 32px;
+    background: #ff6b35;
+    border-radius: 4px;
+  }
+
+  .bar-text {
+    font-family: 'Space Mono', monospace;
+    font-size: 16px;
+    opacity: 0.7;
+    white-space: nowrap;
+  }
+
+  /* Step blocks for # shortcut */
+  .step-block {
+    margin: 12px 0;
+    padding: 16px 24px;
+    border-radius: 8px;
+  }
+
+  .step-context {
+    background: rgba(255,255,255,0.05);
+  }
+
+  .step-action {
+    background: rgba(255,107,53,0.15);
+    border: 1px solid rgba(255,107,53,0.3);
+  }
+
+  .step-result {
+    background: rgba(255,255,255,0.05);
+  }
+
+  .step-number {
+    font-family: 'Space Mono', monospace;
+    font-size: 14px;
+    color: #ff6b35;
+    margin-bottom: 4px;
+    letter-spacing: 2px;
+  }
+
+  /* Screenshot gallery */
+  .screenshot-flow {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin: 20px 0;
+  }
+
+  .screenshot-item {
+    flex: 1;
+    text-align: center;
+  }
+
+  .screenshot-item img {
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .screenshot-caption {
+    font-family: 'Space Mono', monospace;
+    font-size: 14px;
+    opacity: 0.5;
+    margin-top: 8px;
+  }
+
+  .screenshot-arrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 32px;
+    color: #ff6b35;
+    flex-shrink: 0;
+  }
+
+  /* Mental model callout */
+  .mental-model-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    opacity: 0.4;
+    margin-bottom: 16px;
+    padding: 6px 12px;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 4px;
+    display: inline-block;
+  }
+
+  /* Editable */
+  [contenteditable]:hover {
+    outline: 2px dashed rgba(255, 107, 53, 0.4);
+    outline-offset: 4px;
+    cursor: text;
+  }
+
+  [contenteditable]:focus {
+    outline: 2px solid #ff6b35;
+    outline-offset: 4px;
+  }
+
+  .cream [contenteditable]:hover { outline-color: rgba(196, 77, 24, 0.4); }
+  .cream [contenteditable]:focus { outline-color: #c44d18; }
+
+  /* Navigation */
+  .nav {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    z-index: 100;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(10px);
+    padding: 10px 20px;
+    border-radius: 40px;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .nav button {
+    background: none;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #f0f0f0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+
+  .nav button:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: rgba(255,255,255,0.4);
+  }
+
+  .nav .counter {
+    font-family: 'Space Mono', monospace;
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+    min-width: 60px;
+    text-align: center;
+  }
+
+  .notes-toggle {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 100;
+    background: rgba(255, 107, 53, 0.9);
+    border: none;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    transition: all 0.2s;
+  }
+
+  .notes-toggle:hover { background: #ff6b35; transform: scale(1.05); }
+
+  .notes-panel {
+    position: fixed;
+    right: -400px;
+    top: 0;
+    width: 400px;
+    height: 100vh;
+    background: #1a1a1a;
+    border-left: 2px solid #333;
+    padding: 24px;
+    z-index: 200;
+    transition: right 0.3s ease;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .notes-panel.open { right: 0; }
+
+  .notes-panel h3 {
+    font-family: 'Space Mono', monospace;
+    font-size: 16px;
+    color: #ff6b35;
+    margin-bottom: 8px;
+  }
+
+  .notes-panel .slide-title {
+    font-size: 14px;
+    opacity: 0.5;
+    margin-bottom: 16px;
+    font-family: 'Space Mono', monospace;
+  }
+
+  .notes-panel textarea {
+    flex: 1;
+    width: 100%;
+    background: #0a0a0a;
+    border: 1px solid #333;
+    border-radius: 8px;
+    color: #f0f0f0;
+    padding: 16px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    resize: none;
+  }
+
+  .notes-panel textarea::placeholder { color: rgba(255,255,255,0.25); }
+  .notes-panel textarea:focus { outline: none; border-color: #ff6b35; }
+
+  .notes-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.4);
+    font-size: 24px;
+    cursor: pointer;
+  }
+
+  .export-toggle {
+    position: fixed;
+    bottom: 24px;
+    right: 140px;
+    z-index: 100;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: white;
+    padding: 10px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    transition: all 0.2s;
+  }
+
+  .export-toggle:hover { background: rgba(255,255,255,0.2); }
+
+  .export-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    z-index: 300;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .export-modal.open { display: flex; }
+
+  .export-content {
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 12px;
+    width: 700px;
+    max-height: 80vh;
+    padding: 32px;
+    overflow-y: auto;
+  }
+
+  .export-content h2 { font-size: 24px; margin-bottom: 8px; }
+  .export-content p { font-size: 16px; opacity: 0.6; margin-bottom: 20px; }
+
+  .export-content textarea {
+    width: 100%;
+    height: 400px;
+    background: #0a0a0a;
+    border: 1px solid #333;
+    border-radius: 8px;
+    color: #f0f0f0;
+    padding: 16px;
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    resize: vertical;
+  }
+
+  .export-content .btn-row { display: flex; gap: 12px; margin-top: 16px; }
+
+  .export-content button {
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-family: 'Space Mono', monospace;
+    font-size: 14px;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-copy { background: #ff6b35; color: white; }
+  .btn-close { background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.2) !important; }
+
+  .edit-hint {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+    z-index: 50;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="edit-hint">click any text to edit - arrow keys to navigate</div>
+
+<div class="slide-container">
+
+  <!-- SLIDE 1: Title -->
+  <div class="slide dark active">
+    <div class="section-label">Code for Creatives - Cohort 1</div>
+    <h1 contenteditable>SESSION 2 - here's a new title</h1>
+    <h2 contenteditable>Rooms and Runners and Chiefs of Staff, oh my</h2>
+    <p class="subtitle" contenteditable>CLAUDE.md / Skills vs Agents</p>
+  </div>
+
+  <!-- SLIDE 2: Format -->
+  <div class="slide cream">
+    <h2 contenteditable>How today works</h2>
+    <ul>
+      <li contenteditable>60 minutes of session</li>
+      <li contenteditable>Then I'll stick around - you can play, build, ask questions</li>
+      <li contenteditable>No pressure to stay for the hangout part</li>
+    </ul>
+  </div>
+
+  <!-- SLIDE 3: Check-in -->
+  <div class="slide cream">
+    <div class="big-number">?</div>
+    <h2 contenteditable>Check-in via chat</h2>
+    <ul>
+      <li contenteditable>What did you try since last time?</li>
+      <li contenteditable>What surprised you?</li>
+      <li contenteditable>What frustrated you?</li>
+    </ul>
+  </div>
+
+  <!-- SLIDE 4: I'm not an expert (NEW) -->
+  <div class="slide purple">
+    <h1 contenteditable>I'm not an expert.</h1>
+    <p contenteditable style="margin-top: 24px; font-size: 32px;">But I'm probably further along than you.</p>
+  </div>
+
+  <!-- SLIDE 5: Today's plan -->
+  <div class="slide dark">
+    <h2 contenteditable>Today's plan</h2>
+    <div style="margin-top: 20px;">
+      <div class="dna-item">
+        <div class="dna-icon" contenteditable>Part 1</div>
+        <div class="dna-desc" contenteditable>CLAUDE.md - the file that teaches Claude who you are</div>
+      </div>
+      <div class="dna-item">
+        <div class="dna-icon" contenteditable>Part 2</div>
+        <div class="dna-desc" contenteditable>Rooms & Runners - the simple model for skills vs agents</div>
+      </div>
+      <div class="dna-item">
+        <div class="dna-icon" contenteditable>Part 3</div>
+        <div class="dna-desc" contenteditable>Build your Chief of Staff - the skill everyone wanted</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 5: Part 1 header -->
+  <div class="slide dark">
+    <div class="section-label">Part 1</div>
+    <h1 contenteditable>CLAUDE.md</h1>
+    <p contenteditable>The file that teaches Claude who you are.</p>
+  </div>
+
+  <!-- SLIDE 6: What is CLAUDE.md -->
+  <div class="slide cream">
+    <h2 contenteditable>What is CLAUDE.md?</h2>
+    <p contenteditable>A file Claude reads at the start of every conversation to understand who you are and how to work with you.</p>
+    <div class="code-block" contenteditable>~/.claude/CLAUDE.md     &lt;- Global (all sessions)
+./CLAUDE.md             &lt;- Project (this folder only)</div>
+    <p contenteditable style="margin-top: 16px; font-size: 22px; opacity: 0.7;">Global = your identity. Project = specific context.</p>
+  </div>
+
+  <!-- SLIDE 7: The Teaching Loop -->
+  <div class="slide dark">
+    <h2 contenteditable>The Teaching Loop</h2>
+    <div class="loop-steps">
+      <div class="loop-step" contenteditable>You use Claude</div>
+      <div class="loop-arrow">&#8595;</div>
+      <div class="loop-step" contenteditable>Claude does something wrong</div>
+      <div class="loop-arrow">&#8595;</div>
+      <div class="loop-step" contenteditable>You tell Claude "don't do that"</div>
+      <div class="loop-arrow">&#8595;</div>
+      <div class="loop-step" contenteditable>Claude ADDS A RULE to CLAUDE.md</div>
+      <div class="loop-arrow">&#8595;</div>
+      <div class="loop-step" contenteditable>Claude reads the rule next time</div>
+      <div class="loop-arrow">&#8595;</div>
+      <div class="loop-step" contenteditable>Claude doesn't do that anymore</div>
+    </div>
+    <p contenteditable style="margin-top: 24px;">The file gets smarter <span class="highlight">every time you use it.</span></p>
+  </div>
+
+  <!-- SLIDE 8: Caveat - fine-tuning chart (NEW) -->
+  <div class="slide accent">
+    <h2 contenteditable>Caveat: it takes reps</h2>
+    <p contenteditable style="font-size: 22px; opacity: 0.7; margin-bottom: 24px;">This doesn't always work perfectly at first. But the corrections get less and less.</p>
+    <div class="bar-chart">
+      <div class="bar-row">
+        <div class="bar-label" contenteditable>Week 1</div>
+        <div class="bar" style="width: 500px;"></div>
+        <div class="bar-text" contenteditable>"everything is wrong"</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label" contenteditable>Week 2</div>
+        <div class="bar" style="width: 350px;"></div>
+        <div class="bar-text" contenteditable>"most things are wrong"</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label" contenteditable>Week 3</div>
+        <div class="bar" style="width: 200px;"></div>
+        <div class="bar-text" contenteditable>"a few things are wrong"</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label" contenteditable>Week 4</div>
+        <div class="bar" style="width: 100px;"></div>
+        <div class="bar-text" contenteditable>"getting warmer"</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label" contenteditable>Month 2</div>
+        <div class="bar" style="width: 30px;"></div>
+        <div class="bar-text" contenteditable>"wait, did it just... get me?"</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 9: The # Shortcut (clearer steps) -->
+  <div class="slide accent">
+    <h2 contenteditable>The # Shortcut</h2>
+    <p contenteditable style="margin-bottom: 16px;">The fastest way to train Claude:</p>
+    <div class="step-block step-context">
+      <div class="step-number">THE SITUATION</div>
+      <p contenteditable style="font-family: 'Space Mono', monospace; font-size: 20px;">Claude uses an em dash in your writing.</p>
+    </div>
+    <div class="step-block step-action">
+      <div class="step-number">WHAT YOU TYPE</div>
+      <p contenteditable style="font-family: 'Space Mono', monospace; font-size: 24px; color: #ff6b35;"># Never use em dashes</p>
+    </div>
+    <div class="step-block step-result">
+      <div class="step-number">WHAT HAPPENS</div>
+      <p contenteditable style="font-family: 'Space Mono', monospace; font-size: 20px;">Claude adds that rule to your CLAUDE.md. Next session, Claude knows.</p>
+    </div>
+    <p contenteditable style="margin-top: 20px; font-size: 22px;">Every mistake becomes a rule. Every rule makes Claude better.</p>
+  </div>
+
+  <!-- SLIDE 10: What goes in it -->
+  <div class="slide cream">
+    <h2 contenteditable>What goes in it?</h2>
+    <div class="two-col">
+      <div>
+        <h3 contenteditable>Start here</h3>
+        <ul>
+          <li contenteditable>Who you are</li>
+          <li contenteditable>How you like to communicate</li>
+          <li contenteditable>Things that annoy you</li>
+        </ul>
+      </div>
+      <div>
+        <h3 contenteditable>Add over time</h3>
+        <ul>
+          <li contenteditable>Rules from mistakes</li>
+          <li contenteditable>Preferences you discover</li>
+          <li contenteditable>Project context</li>
+          <li contenteditable>Your weak spots</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 11: Good rules (with verbal note) -->
+  <div class="slide dark">
+    <h2 contenteditable>Good rules look like this</h2>
+    <div class="code-block" contenteditable>## Writing
+- Never use em dashes
+- Keep paragraphs short
+
+## Tools
+- I use Obsidian, not Notion
+- Don't suggest apps I didn't ask for
+
+## Communication
+- Be direct, don't hedge
+- Challenge me when I'm avoiding something
+
+## Weak Spots (help me here)
+- I overcommit and feel overwhelmed
+- I avoid hard conversations</div>
+    <p contenteditable style="margin-top: 16px; font-size: 20px; opacity: 0.5;">You don't have to write this yourself. Just explain it to Claude and ask it to update your CLAUDE.md.</p>
+  </div>
+
+  <!-- SLIDE 12: Be specific -->
+  <div class="slide cream">
+    <h2 contenteditable>Be specific, not vague</h2>
+    <div style="font-size: 24px; line-height: 2.2;">
+      <p contenteditable><span style="opacity: 0.4; text-decoration: line-through;">"Be helpful"</span> &rarr; "Give me the direct answer first, then context"</p>
+      <p contenteditable><span style="opacity: 0.4; text-decoration: line-through;">"Write well"</span> &rarr; "Never use em dashes. Keep paragraphs under 3 sentences."</p>
+      <p contenteditable><span style="opacity: 0.4; text-decoration: line-through;">"Be professional"</span> &rarr; "Don't use corporate jargon. Match my casual tone."</p>
+    </div>
+  </div>
+
+  <!-- SLIDE 13: LIVE DEMO - My CLAUDE.md -->
+  <div class="slide dark">
+    <div class="live-label">LIVE DEMO</div>
+    <h1 contenteditable>My CLAUDE.md</h1>
+    <p contenteditable style="opacity: 0.5; font-size: 22px;">Show the real file. Point out rules that came from real mistakes.</p>
+  </div>
+
+  <!-- SLIDE 14: Homework Pt 1 -->
+  <div class="slide green">
+    <div class="big-number" style="color: rgba(76,175,80,0.15);">1</div>
+    <h2 contenteditable>Homework: Part 1</h2>
+    <p contenteditable>Ask Claude to help you build your CLAUDE.md:</p>
+    <div class="code-block" contenteditable>"I want to set up my CLAUDE.md - the file
+that teaches you who I am. I'm not a coder.
+I'm a creative person who wants to use you
+as a thinking partner. Ask me questions about
+how I work, what I care about, what drives
+me crazy, and how I like people to talk to me.
+Then write the file and put it in the right place."</div>
+    <p contenteditable style="margin-top: 16px; opacity: 0.8;">Just talk to it. It'll ask you questions, then create the file.</p>
+    <p contenteditable style="margin-top: 12px; opacity: 0.5; font-size: 20px;">Don't try to make it perfect. Add more as you go.</p>
+  </div>
+
+  <!-- SLIDE 15: Part 2 header -->
+  <div class="slide dark">
+    <div class="section-label">Part 2</div>
+    <h1 contenteditable>Rooms &<br>Runners</h1>
+    <p contenteditable>The simple model for skills vs agents.</p>
+  </div>
+
+  <!-- SLIDE 16: The confusion -->
+  <div class="slide cream">
+    <h2 contenteditable>The terminology is confusing</h2>
+    <p contenteditable>Anthropic talks about "skills" and "commands" and "agents" and "subagents" and it all sounds complicated.</p>
+    <p contenteditable style="margin-top: 24px;"><span class="highlight">It's not.</span></p>
+    <p contenteditable style="margin-top: 16px;">There are really just two things.</p>
+  </div>
+
+  <!-- SLIDE 17: Rooms -->
+  <div class="slide dark">
+    <div class="big-number" style="opacity: 0.08;">1</div>
+    <div class="vs-label">Skills / Commands</div>
+    <h2 contenteditable>Rooms you've decorated</h2>
+    <p contenteditable>When you type <span class="highlight">/chief-of-staff</span>, you're walking into a room. Invoking the skill triggers the creation of the room:</p>
+    <ul style="margin-top: 20px;">
+      <li contenteditable>What's on the walls (which files it reads)</li>
+      <li contenteditable>The vibe (the tone, the role)</li>
+      <li contenteditable>The tools within reach (what it checks automatically)</li>
+      <li contenteditable>What happens next (the workflow)</li>
+    </ul>
+  </div>
+
+  <!-- SLIDE 18: My rooms -->
+  <div class="slide accent">
+    <h2 contenteditable>Skills I've built</h2>
+    <div class="two-col" style="margin-top: 20px;">
+      <div>
+        <h3 contenteditable style="color: #ff6b35;">/chief-of-staff</h3>
+        <ul>
+          <li contenteditable>Inbox on the desk</li>
+          <li contenteditable>Calendar on the wall</li>
+          <li contenteditable>"Let's get oriented"</li>
+        </ul>
+        <h3 contenteditable style="color: #ff6b35; margin-top: 28px;">/vibe-coach</h3>
+        <ul>
+          <li contenteditable>No distractions</li>
+          <li contenteditable>Anti-scope-creep energy</li>
+          <li contenteditable>"Let's finish this one thing"</li>
+        </ul>
+      </div>
+      <div>
+        <h3 contenteditable style="color: #ff6b35;">/branding-coach</h3>
+        <ul>
+          <li contenteditable>Frameworks on the wall</li>
+          <li contenteditable>Confrontational energy</li>
+          <li contenteditable>"What do you actually stand for"</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 19: More skills -->
+  <div class="slide accent">
+    <h2 contenteditable>More rooms I've built</h2>
+    <div class="skill-grid">
+      <span class="skill-tag" contenteditable>/morning-sweep</span>
+      <span class="skill-tag" contenteditable>/capture</span>
+      <span class="skill-tag" contenteditable>/blog</span>
+      <span class="skill-tag" contenteditable>/social-hq</span>
+      <span class="skill-tag" contenteditable>/life-cfo</span>
+      <span class="skill-tag" contenteditable>/negotiate</span>
+      <span class="skill-tag" contenteditable>/repurpose</span>
+      <span class="skill-tag" contenteditable>/four-agreements</span>
+      <span class="skill-tag" contenteditable>/existential-kink</span>
+      <span class="skill-tag" contenteditable>/twitter-reply</span>
+      <span class="skill-tag" contenteditable>/ai-course</span>
+      <span class="skill-tag" contenteditable>/rename</span>
+      <span class="skill-tag" contenteditable>/itw-social</span>
+      <span class="skill-tag" contenteditable>/humanizer</span>
+      <span class="skill-tag" contenteditable>/publish-everywhere</span>
+      <span class="skill-tag" contenteditable>/writing-release</span>
+    </div>
+    <p contenteditable style="margin-top: 24px; font-size: 22px; opacity: 0.6;">Each one is a room I decorated for a specific kind of work.</p>
+  </div>
+
+  <!-- SLIDE 20: Popular skills -->
+  <div class="slide cream">
+    <h2 contenteditable>Popular skills people build</h2>
+    <ul>
+      <li contenteditable>Daily planner / chief of staff</li>
+      <li contenteditable>Content repurposing (long-form to social)</li>
+      <li contenteditable>Meeting notes organizer</li>
+      <li contenteditable>Code reviewer</li>
+      <li contenteditable>Email drafter (in your voice)</li>
+      <li contenteditable>Research assistant (for a specific topic)</li>
+    </ul>
+    <p contenteditable style="margin-top: 24px; font-size: 22px;">Browse more at <span class="highlight">skills.sh</span></p>
+    <div class="code-block" contenteditable>npx skills add &lt;skill-name&gt;</div>
+  </div>
+
+  <!-- SLIDE 21: Browse skills.sh (NEW) -->
+  <div class="slide dark">
+    <div class="live-label">LIVE DEMO</div>
+    <h1 contenteditable>Let's browse<br>skills.sh</h1>
+    <p contenteditable style="opacity: 0.5; font-size: 22px;">See what people are building. Install one together.</p>
+  </div>
+
+  <!-- SLIDE 22: One room at a time (mental model label) -->
+  <div class="slide dark">
+    <div class="mental-model-label">My mental model</div>
+    <h2 contenteditable>You can only be in<br><span class="highlight">one room at a time.</span></h2>
+    <p contenteditable style="margin-top: 24px;">You can leave and come back. You can walk between rooms during a session.</p>
+    <p contenteditable style="margin-top: 12px;">But the room shapes how Claude thinks <em>with</em> you.</p>
+  </div>
+
+  <!-- SLIDE 23: Runners (clear transition) -->
+  <div class="slide dark">
+    <div class="big-number" style="opacity: 0.08;">2</div>
+    <div class="section-label">Now the other thing</div>
+    <div class="vs-label">Agents</div>
+    <h2 contenteditable>Runners you dispatch</h2>
+    <p contenteditable>While you're in any room, you can say<br>"go research this and come back."</p>
+    <ul style="margin-top: 20px;">
+      <li contenteditable>The runner leaves, does work independently</li>
+      <li contenteditable>Returns with findings</li>
+      <li contenteditable>You can send out multiple runners at once</li>
+      <li contenteditable>They don't change the room you're in</li>
+    </ul>
+  </div>
+
+  <!-- SLIDE 24: Agent examples -->
+  <div class="slide accent">
+    <h2 contenteditable>Agent examples</h2>
+    <div class="two-col" style="margin-top: 20px;">
+      <div>
+        <h3 contenteditable style="color: #ff6b35;">code-builder</h3>
+        <p contenteditable style="font-size: 20px; opacity: 0.7;">"Go build this feature and come back when it's done"</p>
+        <h3 contenteditable style="color: #ff6b35; margin-top: 24px;">code-reviewer</h3>
+        <p contenteditable style="font-size: 20px; opacity: 0.7;">"Check this code for bugs and security issues"</p>
+      </div>
+      <div>
+        <h3 contenteditable style="color: #ff6b35;">session-capture</h3>
+        <p contenteditable style="font-size: 20px; opacity: 0.7;">"Document everything we just did"</p>
+        <h3 contenteditable style="color: #ff6b35; margin-top: 24px;">rapid-prototyper</h3>
+        <p contenteditable style="font-size: 20px; opacity: 0.7;">"Figure out the fastest way to build this"</p>
+      </div>
+    </div>
+    <p contenteditable style="margin-top: 28px; font-size: 20px; opacity: 0.5;">You don't invoke these. Claude decides when to use them.</p>
+  </div>
+
+  <!-- SLIDE 25: The difference (with no back-and-forth note) -->
+  <div class="slide cream">
+    <h2 contenteditable>The difference</h2>
+    <div class="two-col" style="margin-top: 20px;">
+      <div>
+        <div class="vs-label">Room (Skill)</div>
+        <p contenteditable style="font-size: 24px;">A context you inhabit.<br>A mode you're in.<br>A vibe.</p>
+        <p contenteditable style="font-size: 20px; margin-top: 16px; opacity: 0.6;">Claude thinks WITH you.<br>Back and forth. Conversation.</p>
+      </div>
+      <div>
+        <div class="vs-label">Runner (Agent)</div>
+        <p contenteditable style="font-size: 24px;">A worker you dispatch.<br>A task you delegate.<br>Background work.</p>
+        <p contenteditable style="font-size: 20px; margin-top: 16px; opacity: 0.6;">Claude works FOR you.<br>No back and forth. Just results.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 26: Why it matters -->
+  <div class="slide dark">
+    <h2 contenteditable>Why this matters</h2>
+    <p contenteditable style="font-size: 32px;"><span class="highlight">/chief-of-staff</span> FEELS like a headquarters<br>because it IS one.</p>
+    <p contenteditable style="margin-top: 24px; font-size: 28px;">You decorated it. You're inside it.</p>
+    <p contenteditable style="margin-top: 32px; font-size: 22px; opacity: 0.5;">That's why it doesn't feel like "using a tool."<br>It feels like being somewhere.</p>
+  </div>
+
+  <!-- SLIDE 27: DNA of every skill -->
+  <div class="slide cream">
+    <h2 contenteditable>The DNA of every skill I make</h2>
+    <div style="margin-top: 20px;">
+      <div class="dna-item">
+        <div class="dna-icon" contenteditable>SKILL.md</div>
+        <div class="dna-desc" contenteditable>The instructions. Who Claude becomes in this room.</div>
+      </div>
+      <div class="dna-item">
+        <div class="dna-icon" contenteditable>inbox.md</div>
+        <div class="dna-desc" contenteditable>Where you dump stuff between sessions. The desk.</div>
+      </div>
+      <div class="dna-item">
+        <div class="dna-icon" contenteditable>session-log.md</div>
+        <div class="dna-desc" contenteditable>What you've discussed before. The memory.</div>
+      </div>
+    </div>
+    <p contenteditable style="margin-top: 28px; font-size: 22px;">Three files. That's the whole pattern. Every skill I build starts here.</p>
+  </div>
+
+  <!-- SLIDE 28: My skill hierarchy - LIVE DEMO -->
+  <div class="slide dark">
+    <div class="live-label">LIVE DEMO</div>
+    <h1 contenteditable>My skill hierarchy</h1>
+    <p contenteditable style="opacity: 0.5; font-size: 22px;">Show the full map - how skills connect, how inboxes feed into each other.</p>
+  </div>
+
+  <!-- SLIDE 29: Part 3 header -->
+  <div class="slide dark">
+    <div class="section-label">Part 3</div>
+    <h1 contenteditable>Build Your<br>Chief of Staff</h1>
+    <p contenteditable>The skill everyone wanted from Session 1.</p>
+  </div>
+
+  <!-- SLIDE 30: What's in the starter -->
+  <div class="slide cream">
+    <h2 contenteditable>What's in the starter</h2>
+    <div class="code-block" contenteditable>chief-of-staff-starter/
+&#9500;&#9472;&#9472; SKILL.md       &lt;- Instructions for your CoS
+&#9500;&#9472;&#9472; inbox.md       &lt;- Dump stuff between sessions
+&#9500;&#9472;&#9472; session-log.md &lt;- Record of conversations
+&#9492;&#9472;&#9472; README.md      &lt;- Setup guide</div>
+    <p contenteditable style="margin-top: 20px;">Three files. That's the whole system.</p>
+  </div>
+
+  <!-- SLIDE 31: Install (updated with real instructions) -->
+  <div class="slide green">
+    <div class="big-number" style="color: rgba(76,175,80,0.15);">DO</div>
+    <h2 contenteditable>Install your Chief of Staff</h2>
+    <p contenteditable style="margin-bottom: 12px;">Paste this into Terminal:</p>
+    <div class="code-block" contenteditable>bash &lt;(curl -sL https://raw.githubusercontent.com/alexdobrenko/claude-code-for-creatives/master/cohort-1/chief-of-staff-starter/install.sh)</div>
+    <p contenteditable style="margin-top: 16px; opacity: 0.7; font-size: 20px;">That's it. The script downloads the files and sets everything up.</p>
+    <p contenteditable style="margin-top: 12px;">Then <span class="highlight">restart Claude Code</span> and type <span class="highlight">/chief-of-staff</span></p>
+  </div>
+
+  <!-- SLIDE 32: Run it -->
+  <div class="slide green">
+    <div class="big-number" style="color: rgba(76,175,80,0.15);">DO</div>
+    <h2 contenteditable>Run it</h2>
+    <div class="code-block" contenteditable>/chief-of-staff</div>
+    <p contenteditable style="margin-top: 20px;">It'll see the placeholder values and ask you questions.</p>
+    <p contenteditable style="margin-top: 12px;">Fill in your values, your tone, what matters to you.</p>
+    <p contenteditable style="margin-top: 20px;">It reads your files. <span class="highlight">That's all it's doing.</span></p>
+  </div>
+
+  <!-- SLIDE 33: The core idea -->
+  <div class="slide dark">
+    <h2 contenteditable>The core idea</h2>
+    <ul>
+      <li contenteditable>It remembers context between sessions (via files)</li>
+      <li contenteditable>It prioritizes based on YOUR values</li>
+      <li contenteditable>It asks good questions instead of just answering</li>
+      <li contenteditable>It gets better over time as you teach it</li>
+    </ul>
+    <p contenteditable style="margin-top: 32px; font-size: 24px; opacity: 0.6;">The magic isn't in the system. It's in the conversation.</p>
+  </div>
+
+  <!-- SLIDE 34: Make a skill for anything you repeat -->
+  <div class="slide purple">
+    <h2 contenteditable>Make a skill for anything you repeat</h2>
+    <p contenteditable>If you're going to do something more than once, make it a room.</p>
+    <p contenteditable style="margin-top: 24px;">Example: I needed to build slides for this course. I knew I'd do it again. So I made a <span class="highlight">/slides</span> skill.</p>
+    <p contenteditable style="margin-top: 16px;">Now every time I need a new deck, I walk into that room and it already knows how I like my slides, what format to use, how to let me review them.</p>
+    <p contenteditable style="margin-top: 24px; font-size: 22px; opacity: 0.6;">The pattern: do it once manually, notice what you'd repeat, make a skill.</p>
+  </div>
+
+  <!-- SLIDE 35: Screenshots showing the /slides skill process (NEW) -->
+  <div class="slide accent">
+    <h2 contenteditable>This literally just happened</h2>
+    <div class="screenshot-flow">
+      <div class="screenshot-item">
+        <img src="slide-skill-export.png" alt="Export modal showing slide content">
+        <div class="screenshot-caption" contenteditable>The slide review tool</div>
+      </div>
+      <div class="screenshot-arrow">&rarr;</div>
+      <div class="screenshot-item">
+        <img src="slide-skill-request.png" alt="Terminal: make this a skill">
+        <div class="screenshot-caption" contenteditable>"Make this a skill"</div>
+      </div>
+      <div class="screenshot-arrow">&rarr;</div>
+      <div class="screenshot-item">
+        <img src="slide-skill-done.png" alt="Skill created">
+        <div class="screenshot-caption" contenteditable>Done. /slides exists now.</div>
+      </div>
+    </div>
+    <p contenteditable style="margin-top: 16px; font-size: 20px; opacity: 0.5;">I built these slides with Claude. Then I asked it to turn the workflow into a skill. Now I have /slides forever.</p>
+  </div>
+
+  <!-- SLIDE 36: Homework (updated) -->
+  <div class="slide cream">
+    <h2 contenteditable>Homework</h2>
+    <div style="margin-top: 16px;">
+      <div class="dna-item">
+        <div class="dna-icon" contenteditable style="width: 40px; font-size: 28px;">1</div>
+        <div class="dna-desc" contenteditable>Build your CLAUDE.md. Ask Claude to interview you and write the file. Add rules as you go - use the # shortcut.</div>
+      </div>
+      <div class="dna-item">
+        <div class="dna-icon" contenteditable style="width: 40px; font-size: 28px;">2</div>
+        <div class="dna-desc" contenteditable>Install your Chief of Staff. Use it every day this week. Dump things in inbox.md between sessions.</div>
+      </div>
+    </div>
+    <p contenteditable style="margin-top: 28px; font-size: 22px; opacity: 0.6;">When it does something wrong, just tell it. It'll update the rules for you.</p>
+  </div>
+
+  <!-- SLIDE 37: Homework copy-paste commands -->
+  <div class="slide green">
+    <div class="big-number" style="color: rgba(76,175,80,0.15);">DO</div>
+    <h2 contenteditable>Copy-paste cheat sheet</h2>
+    <p contenteditable style="margin-bottom: 8px; font-size: 20px; opacity: 0.6;">Homework 1: Paste this into Claude Code</p>
+    <div class="code-block" contenteditable style="font-size: 18px;">"I want to set up my CLAUDE.md - the file that teaches you
+who I am. I'm not a coder. I'm a creative person who wants
+to use you as a thinking partner. Ask me questions about how
+I work, what I care about, what drives me crazy, and how I
+like people to talk to me. Then write the file and put it
+in the right place."</div>
+    <p contenteditable style="margin-top: 16px; margin-bottom: 8px; font-size: 20px; opacity: 0.6;">Homework 2: Paste this into Terminal</p>
+    <div class="code-block" contenteditable style="font-size: 18px;">bash &lt;(curl -sL https://raw.githubusercontent.com/alexdobrenko/claude-code-for-creatives/master/cohort-1/chief-of-staff-starter/install.sh)</div>
+    <p contenteditable style="margin-top: 12px; font-size: 20px; opacity: 0.6;">Then <span class="highlight">restart Claude Code</span> and type <span class="highlight">/chief-of-staff</span></p>
+  </div>
+
+  <!-- SLIDE 38: Coming from me -->
+  <div class="slide accent">
+    <h2 contenteditable>Coming from me this week</h2>
+    <ul>
+      <li contenteditable>Chief of Staff install instructions (check the group chat)</li>
+      <li contenteditable>How to nest skills inside other skills</li>
+      <li contenteditable>Skills in the Claude desktop app - a proper walkthrough</li>
+      <li contenteditable>Connectors (Notion, Google, etc.) - exploring what Chris showed us</li>
+      <li contenteditable>Deep research mode - can we trigger it from terminal?</li>
+      <li contenteditable>My daily logging setup - how I use Obsidian + Claude together</li>
+    </ul>
+  </div>
+
+  <!-- SLIDE 39: End -->
+  <div class="slide dark">
+    <h1 contenteditable>What are you<br>going to<br>build?</h1>
+    <p class="subtitle" contenteditable>Next session: building stuff - Netlify, GitHub, shipping to the web</p>
+  </div>
+
+</div>
+
+<!-- Navigation -->
+<div class="nav">
+  <button onclick="prevSlide()">&#8592;</button>
+  <span class="counter"><span id="current">1</span> / <span id="total"></span></span>
+  <button onclick="nextSlide()">&#8594;</button>
+</div>
+
+<button class="notes-toggle" onclick="toggleNotes()">Notes</button>
+<button class="export-toggle" onclick="exportAll()">Export</button>
+
+<div class="notes-panel" id="notesPanel">
+  <button class="notes-close" onclick="toggleNotes()">&times;</button>
+  <h3>Notes</h3>
+  <div class="slide-title" id="noteSlideTitle">Slide 1</div>
+  <textarea id="noteArea" placeholder="Add your notes, feedback, or edit suggestions for this slide..."></textarea>
+</div>
+
+<div class="export-modal" id="exportModal">
+  <div class="export-content">
+    <h2>Export All Content + Notes</h2>
+    <p>Copy this and paste it back to Claude for final slides.</p>
+    <textarea id="exportText" readonly></textarea>
+    <div class="btn-row">
+      <button class="btn-copy" onclick="copyExport()">Copy to Clipboard</button>
+      <button class="btn-close" onclick="closeExport()">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  let current = 0;
+  let notes = {};
+
+  document.getElementById('total').textContent = total;
+
+  function showSlide(n) {
+    saveCurrentNote();
+    slides[current].classList.remove('active');
+    current = Math.max(0, Math.min(n, total - 1));
+    slides[current].classList.add('active');
+    document.getElementById('current').textContent = current + 1;
+    loadCurrentNote();
+  }
+
+  function nextSlide() { showSlide(current + 1); }
+  function prevSlide() { showSlide(current - 1); }
+
+  function saveCurrentNote() {
+    const area = document.getElementById('noteArea');
+    if (area.value.trim()) { notes[current] = area.value; } else { delete notes[current]; }
+  }
+
+  function loadCurrentNote() {
+    const area = document.getElementById('noteArea');
+    const title = document.getElementById('noteSlideTitle');
+    const slide = slides[current];
+    const h = slide.querySelector('h1, h2');
+    title.textContent = 'Slide ' + (current + 1) + (h ? ': ' + h.textContent.replace(/\n/g, ' ').substring(0, 40) : '');
+    area.value = notes[current] || '';
+  }
+
+  function toggleNotes() {
+    const panel = document.getElementById('notesPanel');
+    panel.classList.toggle('open');
+    if (panel.classList.contains('open')) { loadCurrentNote(); } else { saveCurrentNote(); }
+  }
+
+  function exportAll() {
+    saveCurrentNote();
+    let output = '# SESSION 2 SLIDES - FEEDBACK EXPORT\n\n';
+    slides.forEach((slide, i) => {
+      const h = slide.querySelector('h1, h2');
+      const slideTitle = h ? h.textContent.replace(/\n/g, ' ').trim() : 'Untitled';
+      output += '---\n\n## Slide ' + (i + 1) + ': ' + slideTitle + '\n\n';
+      const editables = slide.querySelectorAll('[contenteditable]');
+      output += '**Content:**\n';
+      editables.forEach(el => {
+        const tag = el.tagName.toLowerCase();
+        const text = el.innerText.trim();
+        if (!text) return;
+        if (tag === 'h1') output += '# ' + text + '\n';
+        else if (tag === 'h2') output += '## ' + text + '\n';
+        else if (tag === 'h3') output += '### ' + text + '\n';
+        else if (tag === 'li') output += '- ' + text + '\n';
+        else if (el.classList.contains('code-block')) output += '```\n' + text + '\n```\n';
+        else if (el.classList.contains('skill-tag')) output += '[' + text + '] ';
+        else if (el.classList.contains('dna-icon')) output += '**' + text + '** - ';
+        else if (el.classList.contains('dna-desc')) output += text + '\n';
+        else if (el.classList.contains('loop-step')) output += '> ' + text + '\n';
+        else if (el.classList.contains('bar-label')) output += '| ' + text + ' | ';
+        else if (el.classList.contains('bar-text')) output += text + '\n';
+        else if (el.classList.contains('screenshot-caption')) output += '[' + text + '] ';
+        else if (el.classList.contains('step-number')) return;
+        else output += text + '\n';
+      });
+      if (notes[i]) { output += '\n**Alex\'s Notes:**\n' + notes[i] + '\n'; }
+      output += '\n';
+    });
+    document.getElementById('exportText').value = output;
+    document.getElementById('exportModal').classList.add('open');
+  }
+
+  function copyExport() {
+    const textarea = document.getElementById('exportText');
+    textarea.select();
+    navigator.clipboard.writeText(textarea.value).then(() => {
+      const btn = document.querySelector('.btn-copy');
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = 'Copy to Clipboard'; }, 2000);
+    });
+  }
+
+  function closeExport() { document.getElementById('exportModal').classList.remove('open'); }
+
+  document.addEventListener('keydown', (e) => {
+    const active = document.activeElement;
+    if (active && (active.isContentEditable || active.tagName === 'TEXTAREA' || active.tagName === 'INPUT')) {
+      if (e.key === 'Escape') active.blur();
+      return;
+    }
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); nextSlide(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); prevSlide(); }
+  });
+</script>
+
+</body>
+</html>
