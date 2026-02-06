@@ -4,9 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Week 2: Rooms & Runners - Code for Creatives</title>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
         :root {
             --coral: #FF5F45;
@@ -18,221 +24,243 @@
         }
 
         body {
-            font-family: 'Space Grotesk', sans-serif;
             background: var(--cream);
             color: var(--dark);
+            font-family: 'Space Grotesk', sans-serif;
             line-height: 1.6;
+            padding: 2rem 1rem;
         }
 
         .container {
-            max-width: 860px;
+            max-width: 1200px;
             margin: 0 auto;
-            padding: 0 24px;
         }
 
         header {
-            padding: 80px 0 60px;
             text-align: center;
+            margin-bottom: 4rem;
+            padding-bottom: 2rem;
+            border-bottom: 3px solid var(--coral);
         }
 
-        .date-badge {
-            display: inline-block;
-            background: var(--dark);
-            color: var(--cream);
-            padding: 8px 20px;
-            border-radius: 100px;
-            font-size: 14px;
-            font-weight: 500;
-            letter-spacing: 0.05em;
-            margin-bottom: 24px;
-        }
-
-        header h1 {
-            font-size: clamp(36px, 6vw, 56px);
+        h1 {
+            font-size: clamp(2rem, 5vw, 4rem);
             font-weight: 700;
-            letter-spacing: -0.03em;
-            line-height: 1.1;
-            margin-bottom: 16px;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
         }
 
-        header h1 span {
+        h1 span {
             background: var(--mint);
             padding: 0 8px;
             border-radius: 4px;
         }
 
-        header p.subtitle {
-            font-size: 20px;
+        .subtitle {
+            font-family: 'Space Mono', monospace;
+            font-size: clamp(1rem, 2vw, 1.25rem);
             color: #666;
-            font-weight: 400;
+            letter-spacing: 0.05em;
         }
 
         section {
-            margin-bottom: 48px;
-        }
-
-        .section-label {
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            color: var(--coral);
-            margin-bottom: 12px;
+            margin-bottom: 4rem;
         }
 
         h2 {
-            font-size: 28px;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            margin-bottom: 20px;
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            font-weight: 600;
+            margin-bottom: 2rem;
+            color: var(--dark);
+            font-family: 'Space Grotesk', sans-serif;
         }
 
         .video-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 24px;
-            margin-bottom: 32px;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
         }
 
         .video-card {
             background: #fff;
             border-radius: 16px;
             overflow: hidden;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
         }
 
-        .video-wrap {
+        .video-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+        }
+
+        .video-wrapper {
             position: relative;
             padding-bottom: 56.25%;
             height: 0;
             overflow: hidden;
         }
 
-        .video-wrap iframe {
+        .video-wrapper iframe {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            border: 0;
+            border: none;
         }
 
-        .video-label {
-            padding: 16px 20px;
-            font-weight: 600;
-            font-size: 15px;
-            color: #666;
-        }
-
-        .card {
+        .video-title {
+            padding: 1.5rem;
+            font-family: 'Space Mono', monospace;
+            font-size: 1rem;
+            color: var(--dark);
+            font-weight: 700;
             background: #fff;
-            border-radius: 16px;
-            padding: 32px;
-            margin-bottom: 24px;
+        }
+
+        .takeaways {
+            background: #fff;
+            border-left: 4px solid var(--coral);
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
             box-shadow: 0 2px 12px rgba(0,0,0,0.04);
         }
 
-        .card.highlight {
-            background: var(--yellow);
+        .takeaways ul {
+            list-style: none;
+            padding-left: 0;
         }
 
-        .card.mint {
+        .takeaways li {
+            padding: 1rem 0;
+            padding-left: 2rem;
+            position: relative;
+            font-size: 1.1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .takeaways li:last-child {
+            border-bottom: none;
+        }
+
+        .takeaways li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--coral);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .metaphor {
             background: var(--mint);
+            padding: 2rem;
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
         }
 
-        .card.lavender {
+        .metaphor.lavender {
             background: var(--lavender);
         }
 
-        .card.dark {
-            background: var(--dark);
-            color: var(--cream);
+        .metaphor h3 {
+            color: var(--dark);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-family: 'Space Mono', monospace;
         }
 
-        .card h3 {
-            font-size: 20px;
-            font-weight: 700;
-            margin-bottom: 12px;
+        .metaphor p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--dark);
         }
 
-        .card ul {
-            padding-left: 20px;
-        }
-
-        .card li {
-            margin-bottom: 12px;
-            line-height: 1.6;
-        }
-
-        .card p {
-            margin-bottom: 12px;
-            line-height: 1.7;
-        }
-
-        .card p:last-child {
-            margin-bottom: 0;
-        }
-
-        .concept {
-            border-left: 4px solid var(--coral);
-            padding-left: 20px;
-            margin: 20px 0;
-            font-size: 17px;
-        }
-
-        code {
-            background: rgba(0,0,0,0.06);
-            padding: 2px 8px;
+        .metaphor code {
+            background: rgba(0,0,0,0.08);
+            padding: 0.2rem 0.6rem;
             border-radius: 4px;
-            font-family: 'SF Mono', Monaco, monospace;
-            font-size: 0.9em;
-        }
-
-        .card.dark code {
-            background: rgba(255,255,255,0.15);
+            font-family: 'Space Mono', monospace;
+            color: var(--dark);
+            font-size: 0.95rem;
         }
 
         .pattern-box {
             background: var(--dark);
-            color: var(--cream);
             border-radius: 16px;
-            padding: 32px;
+            padding: 2.5rem;
+            margin-top: 2rem;
             text-align: center;
-            margin-top: 24px;
         }
 
         .pattern-box p {
-            font-size: 20px;
-            font-weight: 600;
+            font-family: 'Space Mono', monospace;
+            font-size: 1.3rem;
+            color: var(--cream);
+            font-weight: 700;
             line-height: 2;
+        }
+
+        .homework {
+            background: var(--yellow);
+            padding: 2rem;
+            border-radius: 16px;
+            margin-top: 2rem;
+        }
+
+        .homework h3 {
+            color: var(--dark);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-family: 'Space Mono', monospace;
+        }
+
+        .homework p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--dark);
+        }
+
+        .homework ul {
+            margin-top: 1rem;
+            padding-left: 1.5rem;
+        }
+
+        .homework li {
+            margin-bottom: 0.75rem;
+            font-size: 1.05rem;
         }
 
         .nav-buttons {
             display: flex;
-            gap: 12px;
+            gap: 1rem;
             justify-content: center;
-            padding: 48px 0;
+            margin-top: 4rem;
+            padding-top: 3rem;
+            border-top: 2px solid #e5e5e5;
             flex-wrap: wrap;
         }
 
         .btn {
             display: inline-block;
-            padding: 12px 24px;
-            border-radius: 100px;
-            border: 2px solid var(--dark);
+            padding: 1rem 2rem;
             background: var(--dark);
             color: var(--cream);
-            font-family: inherit;
-            font-size: 15px;
-            font-weight: 500;
             text-decoration: none;
-            cursor: pointer;
-            transition: all 0.2s;
+            border-radius: 100px;
+            font-weight: 600;
+            font-family: 'Space Mono', monospace;
+            transition: all 0.3s ease;
+            border: 2px solid var(--dark);
         }
 
         .btn:hover {
             background: transparent;
             color: var(--dark);
+            transform: translateY(-2px);
         }
 
         .btn-secondary {
@@ -245,14 +273,7 @@
             color: var(--cream);
         }
 
-        footer {
-            text-align: center;
-            padding: 48px 0;
-            color: #999;
-            font-size: 14px;
-        }
-
-        @media (max-width: 600px) {
+        @media (max-width: 768px) {
             .video-grid {
                 grid-template-columns: 1fr;
             }
@@ -269,90 +290,88 @@
     </style>
 </head>
 <body>
+    <div class="container">
+        <header>
+            <h1>Week 2: Rooms & <span>Runners</span></h1>
+            <p class="subtitle">Code for Creatives • Cohort One</p>
+        </header>
 
-<div class="container">
-
-<header>
-    <div class="date-badge">WEEK 2 — FEB 4 & 5, 2026</div>
-    <h1>Rooms & <span>Runners</span></h1>
-    <p class="subtitle">Code for Creatives • Cohort One</p>
-</header>
-
-<section>
-    <div class="section-label">Session Recordings</div>
-    <h2>Watch the Sessions</h2>
-    <div class="video-grid">
-        <div class="video-card">
-            <div class="video-wrap">
-                <iframe src="https://www.youtube.com/embed/WS92uLo9wOE" title="Wednesday Session" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <section>
+            <h2>Session Recordings</h2>
+            <div class="video-grid">
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/WS92uLo9wOE" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-title">Wednesday Session</div>
+                </div>
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/-R6te4uHd1g" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-title">Thursday Session</div>
+                </div>
             </div>
-            <div class="video-label">Wednesday Session</div>
-        </div>
-        <div class="video-card">
-            <div class="video-wrap">
-                <iframe src="https://www.youtube.com/embed/-R6te4uHd1g" title="Thursday Session" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </section>
+
+        <section>
+            <h2>The Big Idea</h2>
+            <div class="metaphor">
+                <h3>Skills are Rooms</h3>
+                <p>
+                    <strong>Skills are like rooms</strong> in your house. They're places you return to again and again. When you call a skill, you're stepping into that room with everything set up exactly how you need it. <code>/chief-of-staff</code> is a room you visit every morning.
+                </p>
             </div>
-            <div class="video-label">Thursday Session</div>
-        </div>
+            <div class="metaphor lavender">
+                <h3>Agents are Runners</h3>
+                <p>
+                    <strong>Agents are like runners</strong> who go out into the world and come back with results. They're one-time missions. You send them out, they do their thing, and they return with what you asked for.
+                </p>
+            </div>
+        </section>
+
+        <section>
+            <h2>Key Takeaways</h2>
+            <div class="takeaways">
+                <ul>
+                    <li><strong>CLAUDE.md is your teaching file.</strong> It tells Claude who you are, how you work, and what you care about. The better this file, the better Claude works for you.</li>
+                    <li><strong>The # shortcut is your self-correcting system.</strong> Start any message with # and Claude will add a rule to your CLAUDE.md. It's how the AI learns from its mistakes.</li>
+                    <li><strong>Skills are dynamic and grow over time.</strong> They're not static templates. Every time you use a skill, it can evolve based on what you learn.</li>
+                    <li><strong>You can nest skills inside other skills.</strong> Your Chief of Staff skill might call your /humanizer skill automatically. Build systems that build on each other.</li>
+                    <li><strong>Start manual, then automate.</strong> Do the thing once. Notice what you'd repeat. Make it a skill. This is the pattern.</li>
+                    <li><strong>Skills have memory.</strong> They can reference previous sessions, track progress over time, and build on what they've learned about your work.</li>
+                    <li><strong>The file structure matters.</strong> Skills live in <code>~/.claude/skills/</code>. Each skill gets its own folder with a SKILL.md file that defines how it works.</li>
+                </ul>
+            </div>
+
+            <div class="pattern-box">
+                <p>
+                    Do it once manually → <br>
+                    Notice what you'd repeat → <br>
+                    Make it a skill
+                </p>
+            </div>
+        </section>
+
+        <section>
+            <h2>Homework</h2>
+            <div class="homework">
+                <h3>Before Next Week</h3>
+                <p>This week is about getting your hands dirty with skills. Here's what to focus on:</p>
+                <ul>
+                    <li><strong>Build or modify one skill.</strong> It can be simple. The point is to actually do it.</li>
+                    <li><strong>Add at least 3 things to your CLAUDE.md.</strong> Teach Claude something about how you work.</li>
+                    <li><strong>Use the # shortcut at least once.</strong> When Claude does something wrong, correct it with # and watch it update.</li>
+                    <li><strong>Try nesting.</strong> Have one skill call another, even if it's basic.</li>
+                </ul>
+                <p style="margin-top: 1.5rem;"><strong>Remember:</strong> Start manual, then automate. Don't try to build the perfect skill. Build a working skill.</p>
+            </div>
+        </section>
+
+        <nav class="nav-buttons">
+            <a href="/slides" class="btn">View Slides</a>
+            <a href="/" class="btn btn-secondary">Back to Course</a>
+        </nav>
     </div>
-</section>
-
-<section>
-    <div class="section-label">The Big Idea</div>
-    <h2>Rooms vs Runners</h2>
-
-    <div class="card mint">
-        <h3>Skills are Rooms</h3>
-        <p><strong>Skills are like rooms</strong> in your house. They're places you return to again and again. When you call a skill, you're stepping into that room with everything set up exactly how you need it.</p>
-        <p><code>/chief-of-staff</code> is a room you visit every morning.</p>
-    </div>
-
-    <div class="card lavender">
-        <h3>Agents are Runners</h3>
-        <p><strong>Agents are like runners</strong> who go out into the world and come back with results. They're one-time missions. You send them out, they do their thing, and they return with what you asked for.</p>
-    </div>
-</section>
-
-<section>
-    <div class="section-label">What We Covered</div>
-    <h2>Key Takeaways</h2>
-
-    <div class="card dark">
-        <h3>Key Concepts</h3>
-        <ul>
-            <li><strong>CLAUDE.md is your teaching file.</strong> It tells Claude who you are, how you work, and what you care about. The better this file, the better Claude works for you.</li>
-            <li><strong>The # shortcut is your self-correcting system.</strong> Start any message with # and Claude will add a rule to your CLAUDE.md. It's how the AI learns from its mistakes.</li>
-            <li><strong>Skills are dynamic and grow over time.</strong> They're not static templates. Every time you use a skill, it can evolve based on what you learn.</li>
-            <li><strong>You can nest skills inside other skills.</strong> Your Chief of Staff skill might call your /humanizer skill automatically. Build systems that build on each other.</li>
-            <li><strong>Skills have memory.</strong> They can reference previous sessions, track progress over time, and build on what they've learned about your work.</li>
-            <li><strong>The file structure matters.</strong> Skills live in <code>~/.claude/skills/</code>. Each skill gets its own folder with a SKILL.md file that defines how it works.</li>
-        </ul>
-    </div>
-
-    <div class="card highlight">
-        <h3>The Pattern</h3>
-        <p><strong>Start manual, then automate.</strong> Do the thing once. Notice what you'd repeat. Make it a skill. This is the pattern for everything.</p>
-    </div>
-
-    <div class="pattern-box">
-        <p>
-            Do it once manually →<br>
-            Notice what you'd repeat →<br>
-            Make it a skill
-        </p>
-    </div>
-</section>
-
-<nav class="nav-buttons">
-    <a href="/slides" class="btn">View Slides</a>
-    <a href="/" class="btn btn-secondary">Back to Course</a>
-</nav>
-
-</div>
-
-<footer>
-    Code for Creatives &copy; 2026
-</footer>
-
 </body>
 </html>

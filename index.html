@@ -4,9 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Code for Creatives - Cohort One</title>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
         :root {
             --coral: #FF5F45;
@@ -18,64 +24,66 @@
         }
 
         body {
-            font-family: 'Space Grotesk', sans-serif;
             background: var(--cream);
             color: var(--dark);
+            font-family: 'Space Grotesk', sans-serif;
             line-height: 1.6;
+            min-height: 100vh;
         }
 
         .container {
-            max-width: 860px;
+            max-width: 1000px;
             margin: 0 auto;
-            padding: 0 24px;
+            padding: 2rem 1.5rem;
         }
 
         header {
-            padding: 80px 0 60px;
             text-align: center;
+            padding: 4rem 0;
+            margin-bottom: 3rem;
+            border-bottom: 3px solid var(--coral);
         }
 
-        header h1 {
-            font-size: clamp(36px, 6vw, 64px);
+        h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
             font-weight: 700;
-            letter-spacing: -0.03em;
-            line-height: 1.1;
-            margin-bottom: 16px;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
         }
 
-        header h1 span {
+        h1 span {
             background: var(--yellow);
-            padding: 0 8px;
+            padding: 0 10px;
             border-radius: 4px;
         }
 
-        header p.subtitle {
-            font-size: 20px;
+        .subtitle {
+            font-family: 'Space Mono', monospace;
+            font-size: clamp(1rem, 2.5vw, 1.35rem);
             color: #666;
-            font-weight: 400;
+            letter-spacing: 0.02em;
         }
 
         .week-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 24px;
-            margin-bottom: 60px;
+            display: grid;
+            gap: 2rem;
+            margin-bottom: 4rem;
         }
 
         .week-card {
             background: #fff;
             border-radius: 16px;
-            padding: 32px;
+            padding: 2.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
             box-shadow: 0 2px 12px rgba(0,0,0,0.04);
-            transition: transform 0.2s, box-shadow 0.2s;
         }
 
         .week-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
         }
 
-        .week-card.highlight {
+        .week-card.yellow {
             background: var(--yellow);
         }
 
@@ -92,13 +100,18 @@
             opacity: 0.7;
         }
 
+        .week-card.coming-soon:hover {
+            transform: none;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+        }
+
         .week-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 16px;
+            margin-bottom: 1rem;
             flex-wrap: wrap;
-            gap: 12px;
+            gap: 1rem;
         }
 
         .week-badge {
@@ -108,61 +121,55 @@
             padding: 6px 16px;
             border-radius: 100px;
             font-size: 13px;
-            font-weight: 500;
+            font-weight: 600;
+            font-family: 'Space Mono', monospace;
             letter-spacing: 0.05em;
         }
 
-        .week-card.highlight .week-badge,
-        .week-card.mint .week-badge,
-        .week-card.lavender .week-badge {
-            background: var(--dark);
-            color: var(--cream);
-        }
-
         .week-date {
+            font-family: 'Space Mono', monospace;
             font-size: 14px;
             color: #666;
             font-weight: 500;
         }
 
         .week-title {
-            font-size: 28px;
+            font-size: 2rem;
             font-weight: 700;
-            letter-spacing: -0.02em;
-            margin-bottom: 12px;
+            margin-bottom: 0.75rem;
         }
 
         .week-description {
-            color: #555;
-            font-size: 17px;
-            margin-bottom: 24px;
+            color: #444;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
             line-height: 1.7;
         }
 
         .week-links {
             display: flex;
-            gap: 12px;
+            gap: 1rem;
             flex-wrap: wrap;
         }
 
         .btn {
             display: inline-block;
-            padding: 12px 24px;
-            border-radius: 100px;
-            border: 2px solid var(--dark);
+            padding: 0.75rem 1.5rem;
             background: var(--dark);
             color: var(--cream);
-            font-family: inherit;
-            font-size: 15px;
-            font-weight: 500;
             text-decoration: none;
-            cursor: pointer;
-            transition: all 0.2s;
+            border-radius: 100px;
+            font-weight: 600;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            border: 2px solid var(--dark);
         }
 
         .btn:hover {
             background: transparent;
             color: var(--dark);
+            transform: translateY(-2px);
         }
 
         .btn-secondary {
@@ -176,6 +183,7 @@
         }
 
         .coming-soon-badge {
+            font-family: 'Space Mono', monospace;
             font-size: 13px;
             color: #999;
             font-weight: 500;
@@ -184,9 +192,10 @@
 
         footer {
             text-align: center;
-            padding: 48px 0;
+            padding: 3rem 0;
             color: #999;
-            font-size: 14px;
+            font-size: 0.9rem;
+            border-top: 1px solid #e5e5e5;
         }
 
         footer a {
@@ -220,7 +229,7 @@
 </header>
 
 <div class="week-grid">
-    <div class="week-card highlight">
+    <div class="week-card yellow">
         <div class="week-header">
             <span class="week-badge">Week 1</span>
             <span class="week-date">Jan 28-29</span>
@@ -231,7 +240,7 @@
         </p>
         <div class="week-links">
             <a href="/week1" class="btn">Week 1 Recap</a>
-            <a href="https://c4c-cohort-one.netlify.app/" class="btn btn-secondary" target="_blank">Original Site</a>
+            <a href="/slides-week1" class="btn btn-secondary">Slides</a>
         </div>
     </div>
 
