@@ -192,6 +192,22 @@
     opacity: 0.4;
   }
 
+  .home-link {
+    position: fixed;
+    top: 30px;
+    left: 40px;
+    font-family: 'Space Mono', monospace;
+    font-size: 14px;
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    z-index: 100;
+    transition: color 0.2s;
+  }
+
+  .home-link:hover {
+    color: #ff6b35;
+  }
+
   @media (max-width: 768px) {
     .slide { padding: 40px; }
     h1 { font-size: 42px; }
@@ -377,6 +393,7 @@
 
 </div>
 
+<a href="/" class="home-link">← Back to Course</a>
 <div class="nav" id="nav"></div>
 
 <script>

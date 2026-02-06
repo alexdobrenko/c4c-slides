@@ -577,6 +577,22 @@
     z-index: 50;
     pointer-events: none;
   }
+
+  .home-link {
+    position: fixed;
+    top: 24px;
+    left: 24px;
+    font-family: 'Space Mono', monospace;
+    font-size: 14px;
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    z-index: 100;
+    transition: color 0.2s;
+  }
+
+  .home-link:hover {
+    color: #ff6b35;
+  }
 </style>
 </head>
 <body>
@@ -1138,6 +1154,7 @@ in the right place."</div>
 </div>
 
 <!-- Navigation -->
+<a href="/" class="home-link">← Back to Course</a>
 <div class="nav">
   <button onclick="prevSlide()">&#8592;</button>
   <span class="counter"><span id="current">1</span> / <span id="total"></span></span>

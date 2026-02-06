@@ -273,6 +273,49 @@
             color: var(--cream);
         }
 
+        .whatsapp-btn {
+            display: inline-block;
+            margin-top: 1.5rem;
+            padding: 0.75rem 1.5rem;
+            background: #25D366;
+            color: white;
+            text-decoration: none;
+            border-radius: 100px;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-btn:hover {
+            background: #128C7E;
+            transform: translateY(-2px);
+        }
+
+        .coming-soon-box {
+            background: var(--lavender);
+            padding: 2rem;
+            border-radius: 16px;
+            margin-top: 2rem;
+        }
+
+        .coming-soon-box h3 {
+            color: var(--dark);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-family: 'Space Mono', monospace;
+        }
+
+        .coming-soon-box ul {
+            margin-top: 1rem;
+            padding-left: 1.5rem;
+        }
+
+        .coming-soon-box li {
+            margin-bottom: 0.75rem;
+            font-size: 1.05rem;
+        }
+
         @media (max-width: 768px) {
             .video-grid {
                 grid-template-columns: 1fr;
@@ -294,6 +337,7 @@
         <header>
             <h1>Week 2: Rooms & <span>Runners</span></h1>
             <p class="subtitle">Code for Creatives • Cohort One</p>
+            <a href="https://chat.whatsapp.com/KfTqpB2ak5G2axmciNUGHR" target="_blank" class="whatsapp-btn">Join the WhatsApp Group</a>
         </header>
 
         <section>
@@ -365,6 +409,19 @@
                     <li><strong>Try nesting.</strong> Have one skill call another, even if it's basic.</li>
                 </ul>
                 <p style="margin-top: 1.5rem;"><strong>Remember:</strong> Start manual, then automate. Don't try to build the perfect skill. Build a working skill.</p>
+            </div>
+
+            <div class="coming-soon-box">
+                <h3>Coming from Alex</h3>
+                <p>Things I promised to share or look into during the session:</p>
+                <ul>
+                    <li><strong>Chief of Staff install instructions</strong> - check the WhatsApp group</li>
+                    <li><strong>How to nest skills</strong> inside other skills</li>
+                    <li><strong>Skills in the Claude desktop app</strong> - a proper walkthrough</li>
+                    <li><strong>Connectors (Notion, Google, etc.)</strong> - exploring what Chris showed us</li>
+                    <li><strong>Deep research mode</strong> - can we trigger it from terminal?</li>
+                    <li><strong>My daily logging setup</strong> - how I use Obsidian + Claude together</li>
+                </ul>
             </div>
         </section>
 
